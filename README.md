@@ -78,6 +78,20 @@ localStorage  ← 즉시·오프라인 (기본)
 
 `serialize()`가 DOM을 복제해서 동적 컨테이너를 비우고 `<script id="state">`에 JSON을 넣어 통째로 재발행한다. 그래서 **같은 링크를 다른 기기에서 열면 데이터가 따라온다.**
 
+### 김주영 스앵님 · API 크레딧 연결 (ssaem)
+
+atom 밖에서도 스앵님에게 질문할 수 있게 **Claude API 크레딧**으로 답하는 서버를 붙였다.
+
+| 파일 | 역할 |
+|---|---|
+| `ssaem-api/` | 스앵님 서버 (Vercel, Root Directory = `ssaem-api`). 올리는 법은 `ssaem-api/README.md` |
+| `ssaem.html` | 전체 대화 화면 — 질문·자료 정리(PDF·판서 사진)·문제 풀이·공부 계획 |
+| `ssaem-api.js` | `index.html` 맨 끝에서 불러옴. 오른쪽 아래 「스앵님」 버튼 + 덱 뷰어 「질문」 패널(V45)을 API 서버로 연결 |
+
+- 설정은 `localStorage["mc-ssaem-api"] = {url, pw, preferApi}` (기기마다 한 번, `ssaem.html`에서 입력).
+- atom 안(`/study/`)에서는 기존 atom 대화를 그대로 쓰고, 「atom 안에서도 API 크레딧으로 답하기」를 켜면 API로 보낸다.
+- 대화 기록은 `mc-ssaem-msgs`(전체 화면)·`mc-ssaem-panel-msgs`(패널)에 받은 그대로 저장한다. 중간 메시지를 고치거나 지우면 맥락이 깨지므로 「새 대화」로만 비운다.
+
 ---
 
 ## 배포
